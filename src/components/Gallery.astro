@@ -1,0 +1,33 @@
+---
+const items = [
+  { label: 'Poleras', note: 'Algodón, poliéster, mezclas.' },
+  { label: 'Polones y buzos', note: 'Telas gruesas, sin problema.' },
+  { label: 'Totebags', note: 'Ferias, eventos, merchandising.' },
+  { label: 'Ropa de trabajo', note: 'Logos corporativos, terminación limpia.' },
+  { label: 'Ropa deportiva', note: 'Números, escudos, sponsors.' },
+  { label: 'Gorros y accesorios', note: 'Superficies pequeñas, detalle preciso.' },
+];
+---
+
+<section id="galeria" class="py-20 sm:py-24 bg-neutral-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14">
+      <h2 class="text-2xl sm:text-3xl font-bold text-neutral-900 mb-2">Dónde aplicar tu DTF</h2>
+      <p class="text-neutral-500">Funciona en casi cualquier superficie textil.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {items.map((item) => (
+        <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden hover:shadow-sm transition-shadow">
+          <div class="aspect-[16/10] bg-neutral-100 flex items-center justify-center">
+            <span class="text-xs text-neutral-400">Foto</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-sm font-bold text-neutral-900 mb-0.5">{item.label}</h3>
+            <p class="text-sm text-neutral-500">{item.note}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

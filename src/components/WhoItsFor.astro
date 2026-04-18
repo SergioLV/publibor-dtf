@@ -1,0 +1,30 @@
+---
+const audiences = [
+  { label: 'Marcas propias', icon: '👕' },
+  { label: 'Emprendimientos', icon: '🚀' },
+  { label: 'Regalos personalizados', icon: '🎁' },
+  { label: 'Empresas', icon: '🏢' },
+  { label: 'Eventos y campañas', icon: '🎯' },
+  { label: 'Ropa deportiva', icon: '⚽' },
+  { label: 'Merchandising', icon: '🎨' },
+  { label: 'Proyectos personales', icon: '✨' },
+];
+---
+
+<section class="py-20 sm:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14">
+      <h2 class="text-2xl sm:text-3xl font-bold text-neutral-900 mb-2">¿Para quién es?</h2>
+      <p class="text-neutral-500">Si tienes un diseño, lo imprimimos. No importa el rubro.</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {audiences.map((item) => (
+        <div class="bg-neutral-50 border border-neutral-100 rounded-lg p-5 text-center hover:border-gold-400/50 transition-colors">
+          <span class="text-2xl block mb-2">{item.icon}</span>
+          <span class="text-sm font-semibold text-neutral-700">{item.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

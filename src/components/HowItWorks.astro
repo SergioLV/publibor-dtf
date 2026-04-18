@@ -1,0 +1,85 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Sube tu diseño',
+    description: 'Envía tu logo o arte en pocos clics. Full color, sin restricciones.',
+    color: 'from-gold-400 to-gold-500',
+    image: '/subir_imagen.png',
+    isUpload: false,
+  },
+  {
+    number: '02',
+    title: 'Imprimimos tu DTF',
+    description: 'Producción en planta propia. Despacho rápido a todo Chile.',
+    color: 'from-gold-500 to-gold-600',
+    image: '/dtf_envio.png',
+    isUpload: false,
+  },
+  {
+    number: '03',
+    title: 'Plancha y listo',
+    description: 'Aplícalo con plancha de calor en tu prenda. En segundos.',
+    color: 'from-gold-600 to-gold-700',
+    image: '/prensa_termica.png',
+    isUpload: false,
+  },
+];
+---
+
+<section id="proceso" class="py-20 sm:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-neutral-900">De tu archivo a tu prenda en 3 pasos</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {steps.map((step) => (
+        <div class="text-center">
+          <div class="relative mb-6">
+            {step.isUpload ? (
+              <button
+                id="step1-upload-btn"
+                type="button"
+                class="w-full aspect-[4/3] bg-neutral-50 rounded-2xl border-2 border-dashed border-neutral-200 hover:border-gold-400 hover:bg-gold-400/5 flex flex-col items-center justify-center cursor-pointer transition-all group"
+              >
+                <svg class="w-10 h-10 text-neutral-300 group-hover:text-gold-500 transition-colors mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                <span class="text-sm font-semibold text-neutral-400 group-hover:text-gold-600 transition-colors">Subir imagen</span>
+                <span class="text-xs text-neutral-300 mt-0.5">PNG, PDF, AI, PSD, SVG</span>
+              </button>
+            ) : (
+              <div class="aspect-[4/3] bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center border-2 border-neutral-100">
+                {step.image ? (
+                  <img src={step.image} alt={step.title} class="w-full h-full object-cover" />
+                ) : (
+                  <span class="text-sm text-neutral-400">Foto</span>
+                )}
+              </div>
+            )}
+            <div class={`absolute -top-3 -left-3 w-12 h-12 flex items-center justify-center bg-gradient-to-br ${step.color} text-white font-extrabold text-lg rounded-full shadow-md`}>
+              {step.number}
+            </div>
+          </div>
+
+          <h3 class="text-base font-bold text-neutral-900 mb-1">{step.title}</h3>
+          <p class="text-sm text-neutral-500 leading-relaxed max-w-xs mx-auto">{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const step1Btn = document.getElementById('step1-upload-btn');
+  if (step1Btn) {
+    step1Btn.addEventListener('click', () => {
+      // Trigger the hero file input
+      const heroInput = document.getElementById('hero-file-input') as HTMLInputElement | null;
+      if (heroInput) {
+        heroInput.click();
+      }
+    });
+  }
+</script>

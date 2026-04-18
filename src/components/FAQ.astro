@@ -1,0 +1,58 @@
+---
+const faqs = [
+  {
+    q: '¿Qué formatos de archivo aceptan?',
+    a: 'PNG, PDF, AI, PSD, SVG, EPS y CDR. Si tu archivo necesita ajustes, te avisamos antes de imprimir.',
+  },
+  {
+    q: '¿Puedo pedir desde 1 unidad?',
+    a: 'Sí. Sin mínimos.',
+  },
+  {
+    q: '¿Ustedes aplican el transfer?',
+    a: 'No. Imprimimos el transfer DTF. Tú lo planchas en tu prenda con plancha de calor.',
+  },
+  {
+    q: '¿Sirve en cualquier prenda?',
+    a: 'Funciona en algodón, poliéster, mezclas y más. Tú eliges la prenda.',
+  },
+  {
+    q: '¿Qué tan durable es?',
+    a: 'Resiste múltiples lavados sin perder color ni textura.',
+  },
+  {
+    q: '¿Despachan a todo Chile?',
+    a: 'Sí. Envío por courier a todo el país. También puedes retirar en planta en San Joaquín.',
+  },
+  {
+    q: '¿Cuánto demora?',
+    a: 'Entre 2 y 5 días hábiles desde la aprobación del diseño, dependiendo de la cantidad.',
+  },
+  {
+    q: '¿Qué pasa si mi archivo no está listo?',
+    a: 'Envíalo igual. Lo revisamos y te decimos si necesita algo antes de producir.',
+  },
+];
+---
+
+<section id="faq" class="py-20 sm:py-24 bg-neutral-50">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14">
+      <h2 class="text-2xl sm:text-3xl font-bold text-neutral-900 mb-2">Preguntas frecuentes</h2>
+    </div>
+
+    <div class="space-y-3">
+      {faqs.map((faq) => (
+        <details class="group bg-white border border-neutral-200 rounded-lg overflow-hidden">
+          <summary class="flex items-center justify-between cursor-pointer p-5 text-left">
+            <span class="text-sm font-semibold text-neutral-900 pr-6">{faq.q}</span>
+            <span class="text-neutral-400 text-lg shrink-0 group-open:rotate-45 transition-transform duration-200">+</span>
+          </summary>
+          <div class="px-5 pb-5 -mt-1">
+            <p class="text-sm text-neutral-500 leading-relaxed">{faq.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

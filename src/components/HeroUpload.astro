@@ -1,0 +1,171 @@
+---
+---
+<div id="hero-upload" class="bg-white rounded-xl shadow-lg p-6 sm:p-8 text-center">
+  <p class="text-base font-bold text-neutral-900 mb-1">Sube tu diseño</p>
+  <p class="text-sm text-neutral-500 mb-5">Arrastra tu archivo aquí o haz clic para seleccionar</p>
+
+  <input
+    id="hero-file-input"
+    type="file"
+    accept=".png,.jpg,.jpeg,.pdf,.ai,.psd,.svg,.eps,.cdr"
+    class="hidden"
+  />
+
+  <div
+    id="hero-drop-zone"
+    class="border-2 border-dashed border-neutral-200 rounded-lg p-8 mb-5 cursor-pointer transition-all hover:border-neutral-400 hover:bg-neutral-50"
+  >
+    <div id="drop-default">
+      <svg class="w-10 h-10 mx-auto mb-2 text-neutral-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+      </svg>
+      <p class="text-xs text-neutral-400">PNG, PDF, AI, PSD, SVG, EPS, CDR</p>
+    </div>
+    <div id="drop-dragging" class="hidden">
+      <svg class="w-12 h-12 mx-auto mb-2 text-[#c4911e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+      </svg>
+      <p class="text-sm text-[#c4911e] font-semibold">Suelta tu archivo aquí</p>
+    </div>
+    <div id="drop-selected" class="hidden">
+      <img id="preview-image" class="hidden max-h-32 mx-auto mb-3 rounded-lg object-contain" alt="Vista previa" />
+      <div id="file-icon-row" class="flex items-center justify-center gap-2">
+        <svg class="w-5 h-5 text-[#9e6f18]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span id="file-name-text" class="text-sm text-[#9e6f18] font-medium"></span>
+      </div>
+      <button id="change-file-btn" type="button" class="mt-3 text-xs text-neutral-400 hover:text-neutral-600 underline cursor-pointer transition-colors">
+        Cambiar archivo
+      </button>
+    </div>
+  </div>
+
+  <button
+    id="hero-upload-btn"
+    type="button"
+    class="w-full px-6 py-3 text-sm font-bold text-neutral-900 bg-[#F3C242] hover:bg-[#f7d06a] rounded-full transition-colors cursor-pointer"
+  >
+    Seleccionar archivo
+  </button>
+
+  <p class="text-xs text-neutral-400 mt-4">
+    Formatos: .PDF, .PNG, .AI, .SVG, .JPG, .PSD
+  </p>
+</div>
+
+<script>
+  const fileInput = document.getElementById('hero-file-input') as HTMLInputElement;
+  const dropZone = document.getElementById('hero-drop-zone')!;
+  const uploadBtn = document.getElementById('hero-upload-btn')!;
+  const card = document.getElementById('hero-upload')!;
+  const defaultState = document.getElementById('drop-default')!;
+  const draggingState = document.getElementById('drop-dragging')!;
+  const selectedState = document.getElementById('drop-selected')!;
+  const fileNameText = document.getElementById('file-name-text')!;
+  const previewImage = document.getElementById('preview-image') as HTMLImageElement;
+  const fileIconRow = document.getElementById('file-icon-row')!;
+  const changeFileBtn = document.getElementById('change-file-btn')!;
+
+  let hasFile = false;
+  let dragCount = 0;
+
+  const imageTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml', 'image/webp'];
+
+  function showState(state: 'default' | 'dragging' | 'selected') {
+    defaultState.classList.toggle('hidden', state !== 'default');
+    draggingState.classList.toggle('hidden', state !== 'dragging');
+    selectedState.classList.toggle('hidden', state !== 'selected');
+  }
+
+  function setFile(file: File) {
+    hasFile = true;
+    fileNameText.textContent = file.name;
+    showState('selected');
+    dropZone.classList.remove('border-neutral-200');
+    dropZone.classList.add('border-[#c4911e]/40', 'bg-[#F3C242]/5');
+    uploadBtn.textContent = 'Continuar con la cotización';
+
+    // Show image preview for image files
+    if (imageTypes.includes(file.type)) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target?.result as string;
+        previewImage.src = dataUrl;
+        previewImage.classList.remove('hidden');
+        fileIconRow.querySelector('svg')!.classList.add('hidden');
+        // Store globally so the calculator can use it
+        (window as any).__publiborImageDataUrl = dataUrl;
+        // Dispatch event so calculator knows image is ready
+        window.dispatchEvent(new CustomEvent('publibor:image-ready', { detail: dataUrl }));
+      };
+      reader.readAsDataURL(file);
+    } else {
+      previewImage.classList.add('hidden');
+      previewImage.src = '';
+      fileIconRow.querySelector('svg')!.classList.remove('hidden');
+      (window as any).__publiborImageDataUrl = null;
+    }
+  }
+
+  // Click on drop zone opens file picker
+  dropZone.addEventListener('click', () => {
+    fileInput.click();
+  });
+
+  // Change file button
+  changeFileBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+
+  // Click on button opens file picker or scrolls
+  uploadBtn.addEventListener('click', () => {
+    if (hasFile) {
+      const el = document.getElementById('cotizar');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      fileInput.click();
+    }
+  });
+
+  // File input change
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    if (file) setFile(file);
+  });
+
+  // Drag and drop
+  card.addEventListener('dragenter', (e) => {
+    e.preventDefault();
+    dragCount++;
+    showState('dragging');
+    card.classList.add('ring-2', 'ring-[#c4911e]', 'ring-offset-2');
+  });
+
+  card.addEventListener('dragleave', (e) => {
+    e.preventDefault();
+    dragCount--;
+    if (dragCount === 0) {
+      showState(hasFile ? 'selected' : 'default');
+      card.classList.remove('ring-2', 'ring-[#c4911e]', 'ring-offset-2');
+    }
+  });
+
+  card.addEventListener('dragover', (e) => {
+    e.preventDefault();
+  });
+
+  card.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dragCount = 0;
+    card.classList.remove('ring-2', 'ring-[#c4911e]', 'ring-offset-2');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      fileInput.files = dt.files;
+      setFile(file);
+    }
+  });
+</script>

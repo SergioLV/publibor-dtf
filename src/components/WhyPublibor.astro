@@ -1,0 +1,53 @@
+---
+const benefits = [
+  {
+    title: 'Colores HD',
+    description: 'Impresión de alta definición. Detalle nítido, colores vivos.',
+    icon: '🎨',
+  },
+  {
+    title: 'Resiste lavados',
+    description: 'No se despega ni pierde color. DTF que dura.',
+    icon: '💪',
+  },
+  {
+    title: 'Sin mínimos',
+    description: '1 transfer o 1.000. Pide lo que necesites.',
+    icon: '📦',
+  },
+  {
+    title: 'Respuesta rápida',
+    description: 'Cotización en el día. Producción ágil.',
+    icon: '⚡',
+  },
+  {
+    title: 'Despacho nacional',
+    description: 'Envío a todo Chile o retiro en San Joaquín.',
+    icon: '🚚',
+  },
+  {
+    title: 'Planta propia',
+    description: '20+ años en producción textil. No somos revendedores.',
+    icon: '🏭',
+  },
+];
+---
+
+<section id="ventajas" class="py-20 sm:py-24 bg-neutral-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14">
+      <h2 class="text-2xl sm:text-3xl font-bold text-neutral-900 mb-2">Por qué Publibor DTF</h2>
+      <p class="text-neutral-500">Producción real, no intermediarios.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {benefits.map((b) => (
+        <div class="bg-white border border-neutral-200 rounded-lg p-6 hover:border-gold-400/50 hover:shadow-sm transition-all">
+          <span class="text-2xl block mb-3">{b.icon}</span>
+          <h3 class="text-sm font-bold text-neutral-900 mb-1">{b.title}</h3>
+          <p class="text-sm text-neutral-500 leading-relaxed">{b.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
